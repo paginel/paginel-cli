@@ -1,0 +1,67 @@
+{
+  "paginel-style": 1,
+  "name": "Harbour Lane report",
+  "description": "Report of an invented design studio: a navy cover with an amber rule, serif text, headings numbered 1. and 1.1, a centred header, “Page 2 of 4” in the footer, ruled tables, captions below.",
+  "lang": "en",
+  "colors": { "navy": "#1d3557", "amber": "#b7791f", "text": "#22252a", "grey": "#6b7078", "rule": "#9aa3ad", "white": "#ffffff" },
+  "fonts": { "body": "Liberation Serif", "sans": "Liberation Sans", "mono": "Liberation Mono" },
+  "assets": { "cover": "harbour-cover.png" },
+  "page": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "margins": "2.5cm 2.2cm 2.5cm",
+    "header": { "center": "HARBOUR LANE STUDIO  ·  {client}", "size": "7.5pt", "color": "navy" },
+    "footer": { "left": "{title}", "right": "Page {PAGE} of {PAGES}", "size": "8pt", "color": "grey", "rule": "0.5pt rule" },
+    "first": { "header": null, "footer": null, "background": "cover" }
+  },
+  "cover": {
+    "blocks": [
+      { "text": "HARBOUR LANE STUDIO", "style": "cover_brand", "space_before": "0.6cm" },
+      { "text": "{title}", "style": "cover_title", "space_before": "5.2cm" },
+      { "text": "{subtitle}", "style": "cover_subtitle", "space_before": "0.3cm" },
+      { "columns": ["**For** {client}", "**By** {authors}\n{date}"], "style": "cover_small", "space_before": "7.4cm" }
+    ],
+    "then": "toc"
+  },
+  "text": {
+    "normal": { "font": "body", "size": "11.5pt", "color": "text", "line": 1.25, "space_after": "6pt", "align": "justify" },
+    "title": { "font": "body", "size": "28pt", "color": "navy" },
+    "heading1": { "font": "sans", "size": "15pt", "bold": true, "color": "navy", "space_before": "20pt", "space_after": "6pt", "keep_with_next": true },
+    "heading2": { "font": "sans", "size": "12pt", "bold": true, "color": "amber", "space_before": "12pt", "space_after": "4pt", "keep_with_next": true },
+    "caption": { "font": "sans", "size": "8.5pt", "color": "grey", "align": "left", "space_before": "4pt", "space_after": "12pt" },
+    "toc1": { "font": "sans", "bold": true, "color": "navy", "space_before": "8pt" },
+    "toc2": { "font": "sans" },
+    "code": { "font": "mono", "size": "9pt" },
+    "cover_brand": { "label": "Cover brand", "font": "sans", "size": "11pt", "bold": true, "color": "white" },
+    "cover_title": { "label": "Cover title", "font": "body", "size": "38pt", "color": "white", "line": 1.05 },
+    "cover_subtitle": { "label": "Cover subtitle", "font": "body", "size": "16pt", "italic": true, "color": "white" },
+    "cover_small": { "label": "Cover small print", "font": "sans", "size": "9.5pt", "color": "grey" },
+    "lead": { "label": "Lead paragraph", "font": "body", "size": "14pt", "color": "navy", "line": 1.3 }
+  },
+  "headings": { "numbers": ["{1}.", "{1}.{2}"], "suffix": "  " },
+  "boxes": {
+    "note": { "label": "Note", "fill": "navy 5%", "border": "0pt", "padding": "6pt 10pt", "title": { "bold": true, "color": "navy" } },
+    "summary": { "label": "Recommendation", "fill": "amber 10%", "bar": "4pt amber", "border": "0pt", "padding": "8pt 12pt", "title": { "bold": true, "color": "amber" } }
+  },
+  "tables": {
+    "default": {
+      "header": { "bold": true, "fill": "navy 12%", "repeat": true },
+      "borders": "horizontal",
+      "border": "0.75pt rule",
+      "padding": "4pt 6pt",
+      "size": "10pt",
+      "width": "100%"
+    }
+  },
+  "figures": {
+    "default": { "width": "70%", "align": "left", "caption": "below" },
+    "wide": { "width": "100%" }
+  },
+  "captions": {
+    "figure": { "label": "Fig. {n}", "separator": " — " },
+    "table": { "label": "Table {n}", "separator": " — ", "position": "below" },
+    "numbering": "document"
+  },
+  "toc": { "title": "In this report", "depth": 2, "leader": "none", "page_numbers": true },
+  "references": { "figure": "fig.", "table": "table", "section": "part", "page": "page", "missing": "??" }
+}

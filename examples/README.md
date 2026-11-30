@@ -11,7 +11,7 @@ made with the released binary (`out/`).
 | [04-report](04-report/) | your Markdown report in your company’s Word template: one `{{body}}`, filled from a file |
 | [05-markdown-template](05-markdown-template/) | a Markdown template (in French) with a front matter, to Word, PDF or Markdown |
 | [06-contract](06-contract/) | a contract (in French) for each client: their details, a row per service, optional articles, articles numbered by Word |
-| [07-format-file](07-format-file/) | no template: a Markdown report laid out by a format file (`.pformat`): cover and logo, contents, numbered headings and captions, cross-references, boxes |
+| [07-format-file](07-format-file/) | no template, no data: a Markdown report laid out by a format file (`.pformat`): cover and logo, contents, numbered headings and captions, cross-references, boxes; then the same report in a second format |
 
 ## Run them all
 

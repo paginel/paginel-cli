@@ -20,7 +20,8 @@ Start with the [README](../README.md) (install, quick start), then:
 10. [Converting](convert.md): `paginel-text convert`, the Markdown front matter, `info` and `save`.
     [Formats](formats.md): Markdown laid out by a `.pformat` file (cover, contents, numbered headings
     and captions, cross-references, boxes); making your own with `paginel-text style`.
-11. [Recipes](recipes.md): company template from Markdown, mail merge (loop, xargs, GNU parallel),
+11. [Recipes](recipes.md): company template from Markdown, a company format shared by everyone,
+    every Markdown report to PDF in CI, mail merge (loop, xargs, GNU parallel),
     CSV, Python, Node.js, GitHub Actions, Docker, AI agents.
 12. [Limitations](limitations.md), [Troubleshooting](troubleshooting.md) (every message, its cause
     and its fix), [FAQ](faq.md).

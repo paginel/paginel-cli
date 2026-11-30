@@ -2,8 +2,9 @@
 
 <h1 align="center">Paginel Text – CLI</h1>
 
-<p align="center"><b>Fill Word templates with Markdown, from the command line.</b><br>
-Type <code>{{placeholders}}</code> in a .docx, keep its styles, fill it from JSON: get a .docx or a PDF.</p>
+<p align="center"><b>Fill Word templates with Markdown, or lay your Markdown out with a format, from the command line.</b><br>
+Type <code>{{placeholders}}</code> in a .docx and fill it from JSON: get a .docx or a PDF.<br>
+Or write Markdown and let one <code>.pformat</code> file make it a finished PDF: cover, contents, numbered headings, cross-references.</p>
 
 <p align="center">
   <a href="https://github.com/paginel/paginel-cli/releases/latest"><img src="https://img.shields.io/github/v/release/paginel/paginel-cli?label=release&color=1f4e79" alt="Latest release"></a>
@@ -23,7 +24,9 @@ replaces them. Your `.docx` files stay `.docx` files; your AI agents write in th
 `paginel-text`, for your scripts, servers and agents. The desktop app (macOS, Windows, Linux) is
 free and needs no account: [download it from GitHub](https://github.com/paginel/paginel-text/releases/latest).
 
-Type `{{placeholders}}` in a Word document, keep your styles, headers, logos and table styles, and
+It does two things.
+
+**Fill a Word template.** Type `{{placeholders}}` in a Word document, keep your styles, headers, logos and table styles, and
 let `paginel-text` fill them from JSON. Values are Markdown, so a value can be a word in a sentence,
 a bold name, a link, a picture, a table, or a whole report with headings, lists and footnotes. The
 result is a `.docx` that opens in Word as if you had typed it, or a PDF.
@@ -32,18 +35,28 @@ result is a `.docx` that opens in Word as if you had typed it, or a PDF.
 paginel-text fill template.docx data.json out.docx
 ```
 
+**Lay your Markdown out with a format.** No Word at all: write in Markdown, and a format file
+(`.pformat`) gives it a cover and a logo, a table of contents, fonts and colours, numbered headings and
+captions, cross-references, boxes, headers and footers. Change the format, and the same text gets
+another look.
+
+```sh
+paginel-text convert report.md report.pdf      # report.md's front matter says: style: house.pformat
+```
+
 One binary, no runtime, no account, and it works offline. Linux and Windows (macOS in a later
 version).
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·
   <a href="#quick-start-60-seconds"><b>Quick start</b></a> ·
+  <a href="#how-it-works-markdown--a-format--pdf"><b>Formats</b></a> ·
   <a href="#examples">Examples</a> ·
   <a href="#privacy-works-offline">Privacy</a> ·
   <a href="#documentation">Documentation</a>
 </p>
 
-## How it works
+## How it works: fill a Word template
 
 <table>
 <tr>
@@ -96,6 +109,92 @@ letter and a newsletter (1080p, no sound;
 
 https://github.com/user-attachments/assets/16f1cd8c-6cfb-4e8e-92c5-b044be8e43d9
 
+## How it works: Markdown + a format → PDF
+
+<p align="center">
+  <a href="#watch-the-format-film"><img src="media/paginel-format.gif" width="960" alt="paginel-text lays out report.md with larchwood.pformat: the Markdown, the format file, the command, the four pages of the PDF with its boxes, numbered headings, cross-references and captions; then the same Markdown with harbour.pformat"></a>
+</p>
+
+You write the text in Markdown. A **format**, one `.pformat` file, holds everything about how it looks:
+paper and margins, fonts and colours, a cover with a logo, the table of contents, numbered headings and
+captions, boxes, table styles, the header and the footer. It is the same format, and the same engine,
+as the *Format* mode of the Paginel app. The binary and a `.pformat` are all you carry around: no Word,
+no LaTeX, no fonts to install.
+
+<table>
+<tr>
+<th>1 · Your Markdown</th>
+<th>2 · One command</th>
+</tr>
+<tr>
+<td valign="top">
+
+`report.md`:
+
+```markdown
+---
+title: "Quarterly review"
+style: larchwood.pformat
+client: "Example Bakery Ltd"
+---
+
+> [!summary]
+> Keep the new opening hours, …
+
+# Visits {#sec:visits}
+
+… are in [@fig:visits]; …
+
+![Average visits a day](images/chart.png){#fig:visits}
+```
+
+</td>
+<td valign="top">
+
+```sh
+paginel-text convert report.md out/report.pdf
+```
+
+The front matter names the format and gives the cover's fields (`title`, `client`, `author`,
+`date`, or any key you add).
+
+The notations are Markdown's, plus a few that the format gives a look to: `{#sec:…}` and
+`{#fig:…}` label a heading or a figure, `[@fig:visits]` refers to it, `> [!summary]` is a box.
+
+</td>
+</tr>
+</table>
+
+**3 · The PDF, laid out by `larchwood.pformat`**: the cover with its logo, the contents, then
+“1 Visits”, “figure 1”, “Figure 1. Average visits a day, per quarter”, the “In short” box, the header
+and the footer.
+
+<a href="examples/07-format-file/"><img src="media/format-larchwood.png" width="100%" alt="The four pages of out/report.pdf laid out by larchwood.pformat: a cover with the Larchwood Consulting logo, the contents, the report with a box, a numbered heading, a chart with its caption and a striped table, and the next steps"></a>
+
+**The same Markdown with another format**: `--style harbour.pformat` (it wins over `style:`), not a
+word of `report.md` changed.
+
+<a href="examples/07-format-file/"><img src="media/format-harbour.png" width="100%" alt="The same four pages laid out by harbour.pformat: a navy cover with an amber rule, serif text, headings numbered 1. and 1.1, captions below, Page 2 of 4 in the footer"></a>
+
+Make your own format from a JSON style sheet and its pictures and fonts, then pack it into one file:
+
+```sh
+paginel-text style check house/house.style.json          # reads it, says what is wrong
+paginel-text style pack house/house.style.json house.pformat
+paginel-text style specimen house.pformat specimen.pdf   # every part of the format, on a few pages
+```
+
+The complete example, with both formats and their sources: [examples/07-format-file](examples/07-format-file/).
+Everything a format does and every key of the sheet: [Formats](docs/formats.md). A Markdown
+*template* with `{{placeholders}}` can name a format too, so `fill` makes the same documents from
+data ([Fill a template with a format](docs/formats.md#fill-a-template-with-a-format)).
+
+### Watch the format film
+
+The same report in 18 seconds: the Markdown, the format file, the command, the four pages and what
+the format did, then the same Markdown in a second format (1080p, no sound;
+[download the MP4](https://github.com/paginel/paginel-cli/raw/main/media/paginel-format.mp4), 2.2 MB).
+
 ## Examples
 
 <table>
@@ -127,27 +226,18 @@ https://github.com/user-attachments/assets/16f1cd8c-6cfb-4e8e-92c5-b044be8e43d9
 
 </details>
 
-Three more in [examples/](examples/): [a Markdown report in a company template](examples/04-report/)
+Four more in [examples/](examples/): [a Markdown report in a company template](examples/04-report/)
 (one `{{body}}`, filled from a file), [a Markdown template](examples/05-markdown-template/) (in
-French), to Word, PDF or Markdown, and [a contract for each client](examples/06-contract/) (in French:
-the client's details, a row per service, optional articles numbered by Word). Each folder has its
-template, its data, a README and the result.
-
-### Your Markdown in your own format
-
-No Word template at all: write in Markdown and let a **format file** (`.pformat`) lay it out, with a
-cover and a logo, a table of contents, numbered headings, captions and cross-references, boxes,
-headers and footers. The binary and one `.pformat` are all you carry around:
-
-```sh
-paginel-text convert report.md report.pdf      # report.md's front matter says: style: house.pformat
-```
-
-See [examples/07-format-file](examples/07-format-file/) and [Formats](docs/formats.md): how to use a
-format, the Markdown it reads, how to make your own (`paginel-text style pack`).
+French), to Word, PDF or Markdown, [a contract for each client](examples/06-contract/) (in French:
+the client's details, a row per service, optional articles numbered by Word), and
+[a Markdown report in two formats](examples/07-format-file/) (no template, no data: a `.pformat`). Each
+folder has its files, a README and the result.
 
 ## Highlights
 
+- **Markdown + a format → PDF.** One `.pformat` file gives any Markdown a cover and a logo, contents,
+  numbered headings and captions, cross-references, boxes, headers and footers; the same formats as
+  the Paginel app ([Formats](docs/formats.md)).
 - **Your template stays yours.** Everything the fill does not touch is copied byte for byte: styles,
   theme, numbering, headers and footers, section and page settings, fields, comments, bookmarks.
 - **Values are Markdown.** In a sentence, a value takes the placeholder's own font; alone in its
@@ -159,9 +249,6 @@ format, the Markdown it reads, how to make your own (`paginel-text style pack`).
   controls and hyperlinks ([where](docs/where-tags-work.md)).
 - **Word, PDF or Markdown out**: `.docx`, `.pdf` (PDF/A with `--pdfa`) or `.md`, from a `.docx` or a
   `.md` template.
-- **Formats**: a Markdown document or template laid out by a `.pformat` file (cover, contents,
-  numbered headings and captions, cross-references, boxes), the same formats as the Paginel app
-  ([Formats](docs/formats.md)).
 - **Made for programs and AI agents**: `fields --schema` gives the JSON Schema of the data,
   `--strict` fails instead of leaving gaps, `--json` prints a machine-readable report.
 - **Works offline**: no telemetry, no account, no online service ([Privacy](#privacy-works-offline)).
@@ -415,12 +502,12 @@ leaves `net.log` empty.
 | [Command-line reference](docs/cli-reference.md) | every command, option, exit code, message, and the JSON output |
 | [Converting](docs/convert.md) | `paginel-text convert`, the Markdown front matter, `save` |
 | [Formats](docs/formats.md) | Markdown laid out by a `.pformat`: using a format, the notations it reads, making your own |
-| [Recipes](docs/recipes.md) | company template from Markdown, mail merge, Python, Node, GitHub Actions, Docker, AI agents |
+| [Recipes](docs/recipes.md) | company template from Markdown, a shared company format, reports to PDF in CI, mail merge, Python, Node, GitHub Actions, Docker, AI agents |
 | [Limitations](docs/limitations.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) | |
 
 Seven worked [examples](examples/), each with its files and result: a letter, pictures, tables (an
-invoice), a report from Markdown, a Markdown template, a contract per client, and a report in a
-format file.
+invoice), a report from Markdown, a Markdown template, a contract per client, and a report in two
+formats.
 
 ## Licence
 
@@ -450,7 +537,8 @@ en une commande, `paginel-text`, pour vos scripts, vos serveurs et vos agents. L
 bureau (macOS, Windows, Linux) est gratuite et sans compte :
 [la télécharger sur GitHub](https://github.com/paginel/paginel-text/releases/latest).
 
-**Remplir des modèles Word avec du Markdown, en ligne de commande.** Tapez des `{{champs}}` dans un
+**Remplir des modèles Word avec du Markdown, ou mettre en page un Markdown avec un format, en ligne
+de commande.** Tapez des `{{champs}}` dans un
 document Word, gardez vos styles, en-têtes, logos et styles de tableau, et `paginel-text` les remplit
 depuis un JSON. Les valeurs sont du Markdown : un mot dans une phrase, un nom en gras, un lien, une
 image, un tableau, ou un rapport entier avec titres, listes et notes. Le résultat est un `.docx` qui
@@ -484,10 +572,13 @@ paginel-text fill modele.docx donnees.json resultat.docx
   réunion, en français ([05-markdown-template](examples/05-markdown-template/)), et un contrat
   pré-rempli pour chaque client, en français ([06-contract](examples/06-contract/)). **Documentation**
   (en anglais) : [docs/](docs/).
-- **Formats** : sans modèle Word, un Markdown mis en page par un fichier de format `.pformat`
-  (couverture et logo, sommaire, titres et légendes numérotés, renvois, encadrés, en-têtes et pieds) :
-  `paginel-text convert rapport.md rapport.pdf`, le `.md` disant `style: maison.pformat`. Le binaire et
-  un `.pformat` suffisent ([07-format-file](examples/07-format-file/), [Formats](docs/formats.md)).
+- **Markdown + format → PDF** : sans Word, un Markdown mis en page par un fichier de format `.pformat`
+  (couverture et logo, sommaire, polices et couleurs, titres et légendes numérotés, renvois, encadrés,
+  en-têtes et pieds) : `paginel-text convert rapport.md rapport.pdf`, le `.md` disant
+  `style: maison.pformat` ; `--style autre.pformat` donne au même texte un autre aspect. Le binaire et
+  un `.pformat` suffisent ; un format se fait d'une feuille JSON et de ses images
+  (`paginel-text style pack`). Exemple : le même rapport dans deux formats
+  ([07-format-file](examples/07-format-file/)) ; [Formats](docs/formats.md), en anglais.
 
 **Confidentialité : tout hors ligne.** `paginel-text` fonctionne entièrement hors ligne. Il ne
 contient aucun code réseau et n'ouvre lui-même aucune connexion réseau : ni télémétrie, ni

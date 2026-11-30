@@ -13,7 +13,20 @@ to make documents, you need the binary, a `.pformat`, and your Markdown:
 paginel-text convert report.md report.pdf      # report.md says: style: house.pformat
 ```
 
-A complete example: [examples/07-format-file](../examples/07-format-file/).
+The command prints nothing when all went well; what the format could not do is said on the standard
+error output. The output folder must exist (`paginel-text` does not create folders).
+
+**Try it** with [examples/07-format-file](../examples/07-format-file/): one report, two formats.
+
+```sh
+cd examples/07-format-file && mkdir -p out
+paginel-text convert report.md out/report.pdf                                  # the format report.md names
+paginel-text convert report.md out/report-harbour.pdf --style harbour.pformat  # another format, same text
+```
+
+| `larchwood.pformat` | `harbour.pformat` |
+|---|---|
+| ![The four pages laid out by larchwood.pformat](../media/format-larchwood.png) | ![The same four pages laid out by harbour.pformat](../media/format-harbour.png) |
 
 ## Use a format
 
@@ -40,7 +53,12 @@ date: "30 November 2026"
 |---|---|
 | `house.pformat`, `formats/house.pformat` | a format file |
 | `house.style.json` | a style sheet, with the pictures and fonts it names **in its own folder** (the unpacked form of a format) |
-| `rapport`, `livrable`, `note` | a built-in format, by its name (`paginel-text style list`) |
+| `rapport`, `livrable`, `note` | a built-in format, by its name (`paginel-text style list`; the case does not matter) |
+
+The built-in formats are written in French in version 0.4.2: their words (“Table des matières”,
+“Tableau 1”, “En résumé”) and `style list` stay French whatever the document's `lang:` says. For a
+document in another language, use a format file: start from the sheet of
+[examples/07-format-file](../examples/07-format-file/format/larchwood.style.json).
 
 Or give it on the command line, which wins over `style:`; the path is then relative to the current
 folder:
@@ -189,7 +207,7 @@ said); the same sheet and files always give the same bytes. To start, copy the s
 | `colors` | named colours (`"accent": "#2f6b4f"`), usable wherever a colour is; `accent 10%` is a tint |
 | `fonts` | font aliases: `"body": "Carlito"` |
 | `assets` | the files, by name: pictures (PNG, JPEG, GIF, WebP, SVG) and fonts (TTF, OTF), as paths relative to the sheet |
-| `page` | paper, orientation, margins, background picture, `header` and `footer` in three zones (`left`, `center`, `right`: text with fields and `{PAGE}`, `{PAGES}`), `first` for the first page |
+| `page` | paper, orientation, margins, background picture, `header` and `footer` in three zones (`left`, `center`, `right`: text with fields and `{PAGE}`, `{PAGES}`), `first` for the first page (its own header, footer and background picture: a coloured cover, as in `harbour.style.json`) |
 | `cover` | the cover's blocks (text, pictures by their asset name, two `columns`), then `"toc"` for the contents |
 | `text` | text styles: `normal`, `title`, `heading1` to `heading6`, `caption`, `toc1` to `toc3`, `code`, `quote`, `footnote`, and your own (`lead`, `cover_title`…) |
 | `headings` | the numbers of the headings: `["{1}", "{1}.{2}", "{1}.{2}.{3}"]` |
@@ -221,6 +239,8 @@ Check that the font's licence allows embedding.
 
 - The header and footer zones hold text and fields, not pictures: put a logo on the cover, or in a page
   `background`.
+- The built-in formats (`rapport`, `livrable`, `note`) are in French; a format file can be in any
+  language (`lang` and the words of `toc`, `captions`, `boxes` and `references`).
 - A `.docx` is flattened (numbers, contents and captions as text), until formats are translated to
   Word styles.
 - A `.pformat` is 48 MiB at most, its files 40 MiB together, 20 MiB each, the sheet 1 MiB.

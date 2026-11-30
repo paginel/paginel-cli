@@ -1,6 +1,8 @@
 # Recipes
 
 - [Your company template from Markdown](#your-company-template-from-markdown)
+- [A company format, shared by everyone](#a-company-format-shared-by-everyone)
+- [Every Markdown report to PDF, in CI](#every-markdown-report-to-pdf-in-ci)
 - [Mail merge: one letter per customer, with a shell loop](#mail-merge-one-letter-per-customer-with-a-shell-loop)
 - [Mail merge in parallel: xargs and GNU parallel](#mail-merge-in-parallel-xargs-and-gnu-parallel)
 - [From a CSV file](#from-a-csv-file)
@@ -12,7 +14,7 @@
 
 Every recipe was run with `paginel-text` 0.3.0: the shell, Python and Node.js ones as written; the
 GitHub Actions steps (in Ubuntu 22.04) and the Dockerfile with a local copy of the release archive in
-place of the download.
+place of the download. The two format recipes were run with 0.4.2, their shell steps as written.
 
 ## Your company template from Markdown
 
@@ -44,6 +46,98 @@ Full example: [examples/04-report](../examples/04-report/).
 
 Make it a PDF in the same step: `… report.pdf` instead of `report.docx` (see
 [Limitations](limitations.md#pdf-output) about fonts).
+
+## A company format, shared by everyone
+
+No Word template this time: everyone writes in Markdown, and one **format file** gives every report the
+company's cover, logo, fonts, numbering and footer ([Formats](formats.md)). Keep the format and its
+sources next to the reports, in the same git repository or shared folder:
+
+```text
+formats/
+  house.pformat            # what the reports use
+  house/                   # its sources: the sheet and the files it names
+    house.style.json
+    logo.png
+reports/
+  q4.md
+  images/chart.png
+```
+
+1. **Make the format** once, from a sheet: copy the sheet and the logo of
+   [examples/07-format-file](../examples/07-format-file/format/) into `formats/house/`, rename the
+   sheet `house.style.json`, change the firm's name, colours and logo, then pack it:
+
+   ```sh
+   paginel-text style check formats/house/house.style.json
+   paginel-text style pack formats/house/house.style.json formats/house.pformat
+   paginel-text style specimen formats/house.pformat specimen.pdf   # every part of it, to show around
+   ```
+
+2. **Name it in each report**, relative to the report's folder:
+
+   ```markdown
+   ---
+   title: "Quarterly review"
+   style: ../formats/house.pformat
+   client: "Example Bakery Ltd"
+   ---
+   ```
+
+3. **Make the PDF**, from anywhere: `paginel-text convert reports/q4.md pdf/q4.pdf` (make the `pdf`
+   folder first: `paginel-text` does not create folders).
+
+To change the look of every report, change `house.style.json`, pack again, and convert again: the
+reports do not change. The same sheet and files always pack into the same bytes, so the `.pformat`
+diffs cleanly in git, and a CI job can check that it was packed from its sources:
+
+```sh
+paginel-text style pack formats/house/house.style.json /tmp/house.pformat \
+  && cmp /tmp/house.pformat formats/house.pformat && echo "formats/house.pformat is up to date"
+```
+
+Several looks (a report, a short note, a client deliverable) are several `.pformat` files; a report
+picks one by its `style:`, or a script picks one with `--style`, which wins over `style:`.
+
+## Every Markdown report to PDF, in CI
+
+Each push makes the PDF of every report, in the company format, and fails if `paginel-text` had
+anything to say (a picture not found, a cross-reference to a label that does not exist, an unknown
+box). `convert` has no `--strict`: it says what went wrong on the standard error output and still
+writes the PDF, so the script fails on any message.
+
+`build-reports.sh`, at the root of the repository above:
+
+```sh
+set -u
+mkdir -p pdf
+status=0
+for f in reports/*.md; do
+  out="pdf/$(basename "${f%.md}").pdf"
+  if ! paginel-text convert "$f" "$out" --style formats/house.pformat 2> err.log; then status=1; fi
+  if [ -s err.log ]; then cat err.log; status=1; fi
+done
+exit $status
+```
+
+`--style` gives every report the company format, even one that names none. A report with a missing
+picture still gets its PDF, with a grey “image to provide” frame, and the job fails:
+
+```text
+reports/broken.md: image “images/missing.png” not read (file not found: …/reports/images/missing.png): grey “image to provide” frame
+```
+
+In GitHub Actions, the steps after the installation of [In GitHub Actions](#in-github-actions):
+
+```yaml
+      - name: Reports to PDF
+        run: bash build-reports.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: pdf/
+```
 
 ## Mail merge: one letter per customer, with a shell loop
 
