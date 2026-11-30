@@ -8,7 +8,7 @@ Or write Markdown and let one <code>.pformat</code> file make it a finished PDF:
 
 <p align="center">
   <a href="https://github.com/paginel/paginel-cli/releases/latest"><img src="https://img.shields.io/github/v/release/paginel/paginel-cli?label=release&color=1f4e79" alt="Latest release"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-1f4e79" alt="Platforms: Linux and Windows"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-1f4e79" alt="Platforms: Linux, Windows and macOS"></a>
   <a href="#licence"><img src="https://img.shields.io/badge/licence-free%20%C2%B7%20proprietary-555555" alt="Licence: free, proprietary"></a>
   <a href="#privacy-works-offline"><img src="https://img.shields.io/badge/works-offline-2e7d32" alt="Works offline"></a>
 </p>
@@ -44,8 +44,8 @@ another look.
 paginel-text convert report.md report.pdf      # report.md's front matter says: style: house.pformat
 ```
 
-One binary, no runtime, no account, and it works offline. Linux and Windows (macOS in a later
-version).
+One binary, no runtime, no account, and it works offline. Linux, Windows and macOS (Apple
+silicon).
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·
@@ -257,7 +257,8 @@ folder has its files, a README and the result.
 
 ## Install
 
-**Linux** (x86_64, glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and later):
+**Linux** (x86_64, glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and later) and **macOS**
+(Apple silicon, from version 0.4.2), in a terminal:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | sh
@@ -271,7 +272,7 @@ irm https://raw.githubusercontent.com/paginel/paginel-cli/main/install.ps1 | iex
 
 Then `paginel-text --version`. The script downloads the archive of the latest release, checks it
 against `SHA256SUMS.txt`, and installs `paginel-text` for you alone, with no administrator rights:
-in `~/.local/bin` on Linux (if that folder is not on your `PATH`, it gives you the line to add), in
+in `~/.local/bin` on Linux and macOS (if that folder is not on your `PATH`, it gives you the line to add), in
 `%LOCALAPPDATA%\Programs\paginel-text` on Windows, added to your user `PATH` (open a new terminal).
 Read them first if you like: [install.sh](install.sh), [install.ps1](install.ps1).
 
@@ -283,7 +284,10 @@ Read them first if you like: [install.sh](install.sh), [install.ps1](install.ps1
 - **Uninstall**: delete the file (`rm ~/.local/bin/paginel-text`); on Windows, the folder above and
   its entry in your user `PATH`.
 
-**There is no macOS build in version 0.4.2**: macOS (Apple silicon) comes in a later version. Each
+**macOS**: Apple silicon only (M1 and later; not Intel Macs). The binary is not signed by Apple: the
+install script removes the quarantine mark that a download puts on it; if you download the archive
+with a browser instead, run `xattr -d com.apple.quarantine paginel-text` once before the first
+start. Each
 archive holds a folder of the same name with `paginel-text` (`paginel-text.exe` on Windows), a short
 `README.md`, the `LICENSE` and `THIRD-PARTY-LICENSES.txt`. There is no build yet for ARM Linux or
 Alpine (musl).
@@ -295,6 +299,7 @@ Alpine (musl).
 |---|---|
 | Linux x86_64, glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 and later) | `paginel-text-0.4.2-x86_64-unknown-linux-gnu.tar.gz` |
 | Windows 10 and 11, x64 | `paginel-text-0.4.2-x86_64-pc-windows-msvc.zip` |
+| macOS, Apple silicon | `paginel-text-0.4.2-aarch64-apple-darwin.tar.gz` (on macOS, `shasum -a 256 -c` instead of `sha256sum -c`; then `xattr -d com.apple.quarantine paginel-text`) |
 
 **Linux**, in a terminal:
 
@@ -555,8 +560,8 @@ paginel-text fill modele.docx donnees.json resultat.docx
   sous Linux x86_64 (glibc 2.35 ou plus récente),
   `curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | sh` ;
   sous Windows 64 bits, dans PowerShell,
-  `irm https://raw.githubusercontent.com/paginel/paginel-cli/main/install.ps1 | iex`. Pas de
-  version macOS en 0.4.2 : elle viendra ensuite.
+  `irm https://raw.githubusercontent.com/paginel/paginel-cli/main/install.ps1 | iex` ; sous macOS
+  (Apple silicon, depuis la 0.4.2), la même ligne que sous Linux.
 - **Balises** : `{{nom}}` (Markdown), `{{&nom}}` (texte brut), `{{#liste}}…{{/liste}}` (répéter un
   morceau de ligne, des paragraphes, des éléments de liste ou des lignes de tableau ; afficher si
   vrai), `{{^liste}}…{{/liste}}` (afficher si absent ou vide), `{{! commentaire }}`. Les noms peuvent

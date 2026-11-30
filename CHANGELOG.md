@@ -5,6 +5,9 @@ All notable changes to `paginel-text`. Its version number follows the
 
 ## 0.4.2 — 2026-11-30
 
+- **macOS** (Apple silicon): an archive for macOS, added to this release on 2026-11-30; the install
+  script (`install.sh`) installs it.
+
 - **Formats** ([docs/formats.md](docs/formats.md), [examples/07-format-file](examples/07-format-file/)):
   a Markdown document laid out by a **format file**, `.pformat`, the same formats as the Paginel app:
   cover and logo, table of contents, numbered headings, numbered captions, cross-references

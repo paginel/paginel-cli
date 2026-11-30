@@ -11,8 +11,8 @@ repair, and in LibreOffice, with the same page counts in both; Google Docs and P
 What looks exactly as designed is what your template looks like in that program.
 
 **Which systems does it run on?**
-Linux x86_64 (glibc 2.35 or later) and Windows 10 and 11 (x64). There is no macOS build in 0.4.2:
-it comes in a later version. On Windows, read [Windows PowerShell 5.1](data.md#windows-powershell-51)
+Linux x86_64 (glibc 2.35 or later), Windows 10 and 11 (x64), and macOS on Apple silicon (from
+0.4.2; not Intel Macs). On Windows, read [Windows PowerShell 5.1](data.md#windows-powershell-51)
 before piping JSON into `paginel-text`: accented keys can be lost on the way.
 
 **Is it free? Can I use it at work, on a server, in CI, in a commercial product?**
