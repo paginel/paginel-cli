@@ -195,6 +195,8 @@ The same report in 18 seconds: the Markdown, the format file, the command, the f
 the format did, then the same Markdown in a second format (1080p, no sound;
 [download the MP4](https://github.com/paginel/paginel-cli/raw/main/media/paginel-format.mp4), 2.2 MB).
 
+https://github.com/user-attachments/assets/716d338a-45ea-4973-b809-dbdaccb591fb
+
 ## Examples
 
 <table>
