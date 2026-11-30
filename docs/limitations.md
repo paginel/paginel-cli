@@ -176,7 +176,7 @@ In headers and footers:
 
 ## Platforms
 
-- macOS: no build in version 0.3.0. It comes in a later version, for Apple silicon.
+- macOS: no build in version 0.4.2. It comes in a later version, for Apple silicon.
 - Linux: x86_64 with glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 and later). Not
   Alpine (musl), not RHEL 9 or its rebuilds (glibc 2.34), not ARM yet.
 - Windows: x86_64 only (checked on Windows 10).

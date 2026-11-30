@@ -9,9 +9,9 @@
 # Uninstall: delete that folder and remove it from your user PATH (Settings > System > About > Advanced system settings
 # > Environment Variables).
 #
-# Environment (set before the line, for example $env:PAGINEL_CLI_VERSION = "0.3.0"):
+# Environment (set before the line, for example $env:PAGINEL_CLI_VERSION = "0.4.2"):
 #   PAGINEL_CLI_DEST      the folder to install into (default: %LOCALAPPDATA%\Programs\paginel-text)
-#   PAGINEL_CLI_VERSION   a version such as 0.3.0 (default: the latest release); pin it in scripts and CI
+#   PAGINEL_CLI_VERSION   a version such as 0.4.2 (default: the latest release); pin it in scripts and CI
 #   PAGINEL_CLI_NO_PATH   1: do not change the user PATH
 #   PAGINEL_CLI_REPO      the GitHub repository (default: paginel/paginel-cli)
 #

@@ -158,7 +158,7 @@ confidential), the command line, and the output of `paginel-text --version`, to
 
 ## Installation
 
-- **macOS**: there is no macOS build in 0.3.0; it comes in a later version.
+- **macOS**: there is no macOS build in 0.4.2; it comes in a later version.
 - **Linux: “version `GLIBC_2.35' not found”**: the system is older than Ubuntu 22.04 or Debian 12
   (RHEL 9 and its rebuilds included). Use a newer system or a container (`debian:12-slim`).
 - **Linux: “not found” although the file is there**: probably Alpine (musl). Use a glibc-based image.

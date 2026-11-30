@@ -1,0 +1,66 @@
+{
+  "paginel-style": 1,
+  "name": "Larchwood report",
+  "description": "Report of an invented consulting firm: a cover with its logo, then a table of contents; numbered headings in forest green; a header with the logo and the client; page numbers in the footer; striped tables; numbered captions.",
+  "lang": "en",
+  "colors": { "accent": "#2f6b4f", "text": "#1f2a24", "grey": "#5f6368", "rule": "#c9d3cd", "band": "#f1f5f2" },
+  "fonts": { "body": "Carlito", "mono": "Liberation Mono" },
+  "assets": { "logo": "logo.png" },
+  "page": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "margins": "2.8cm 2.4cm 2.4cm",
+    "header": { "left": "Larchwood Consulting", "right": "{client}", "size": "8pt", "color": "grey", "rule": "0.5pt rule" },
+    "footer": { "left": "{title}", "right": "{PAGE} / {PAGES}", "size": "8pt", "color": "grey" },
+    "first": { "header": null, "footer": null }
+  },
+  "cover": {
+    "blocks": [
+      { "text": "![](logo \"inline; height 2.2cm\")" },
+      { "text": "{title}", "style": "cover_title", "space_before": "5cm" },
+      { "text": "{subtitle}", "style": "cover_subtitle", "space_before": "0.4cm" },
+      { "columns": ["**Prepared for**\n{client}", "**Prepared by**\n{authors}\n{date}"], "style": "cover_small", "space_before": "6cm" }
+    ],
+    "then": "toc"
+  },
+  "text": {
+    "normal": { "font": "body", "size": "11pt", "color": "text", "line": 1.15, "space_after": "6pt" },
+    "title": { "font": "body", "size": "26pt", "bold": true, "color": "accent" },
+    "heading1": { "font": "body", "size": "16pt", "bold": true, "color": "accent", "space_before": "18pt", "space_after": "6pt", "keep_with_next": true },
+    "heading2": { "font": "body", "size": "13pt", "bold": true, "color": "accent", "space_before": "12pt", "space_after": "4pt", "keep_with_next": true },
+    "caption": { "font": "body", "size": "9pt", "italic": true, "color": "grey", "align": "center", "space_before": "4pt", "space_after": "10pt" },
+    "toc1": { "bold": true, "space_before": "6pt" },
+    "code": { "font": "mono", "size": "9pt" },
+    "cover_title": { "label": "Cover title", "size": "32pt", "bold": true, "color": "accent", "line": 1.1 },
+    "cover_subtitle": { "label": "Cover subtitle", "size": "16pt", "color": "grey" },
+    "cover_small": { "label": "Cover small print", "size": "10pt", "color": "grey" },
+    "lead": { "label": "Lead paragraph", "size": "12.5pt", "italic": true, "color": "grey" }
+  },
+  "headings": { "numbers": ["{1}", "{1}.{2}"], "suffix": "  " },
+  "boxes": {
+    "note": { "label": "Note", "fill": "accent 6%", "bar": "3pt accent", "border": "0pt", "padding": "6pt 10pt", "title": { "bold": true, "color": "accent" } },
+    "summary": { "label": "In short", "fill": "accent 8%", "border": "0.75pt accent", "padding": "8pt 12pt", "title": { "bold": true, "color": "accent" } }
+  },
+  "tables": {
+    "default": {
+      "header": { "bold": true, "fill": "accent 14%", "repeat": true },
+      "banding": "band",
+      "borders": "horizontal",
+      "border": "0.5pt rule",
+      "padding": "3pt 5pt",
+      "size": "10pt",
+      "width": "100%"
+    }
+  },
+  "figures": {
+    "default": { "width": "80%", "align": "center", "caption": "below" },
+    "wide": { "width": "100%" }
+  },
+  "captions": {
+    "figure": { "label": "Figure {n}", "separator": ". " },
+    "table": { "label": "Table {n}", "separator": ". ", "position": "above" },
+    "numbering": "document"
+  },
+  "toc": { "title": "Contents", "depth": 2, "leader": "dots", "page_numbers": true },
+  "references": { "figure": "figure", "table": "table", "section": "section", "page": "page", "missing": "??" }
+}

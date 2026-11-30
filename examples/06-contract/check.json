@@ -1,0 +1,20 @@
+{
+  "output": "out/contrat-atelier-mercier.docx",
+  "contains": [
+    "Atelier Mercier",
+    "Sacha Mercier, gérant",
+    "000 000 002",
+    "deux allers-retours",
+    "5 400,00 €",
+    "Un acompte de 30 %",
+    "Confidentialité",
+    "pendant toute sa durée et deux ans après son terme",
+    "Conditions particulières",
+    "après paiement du solde",
+    "Fait à Paris, le 28 novembre 2026"
+  ],
+  "not_contains": ["{{", "}}", "Données personnelles", "reconduit tacitement"],
+  "images": 1,
+  "tables": 2,
+  "rows": [7, 1]
+}

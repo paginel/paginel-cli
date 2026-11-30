@@ -1,0 +1,44 @@
+{
+  "contrat": {
+    "numero": "BS-2026-031",
+    "intitule": "Refonte de l'identité visuelle",
+    "debut": "1er décembre 2026",
+    "duree": "six mois",
+    "reconduction": false,
+    "lieu": "Paris",
+    "date": "28 novembre 2026",
+    "tribunal": "Paris"
+  },
+  "client": {
+    "raison_sociale": "Atelier Mercier",
+    "forme": "société à responsabilité limitée",
+    "capital": "8 000 €",
+    "rcs": "Lyon",
+    "siren": "000 000 002",
+    "adresse": "12 quai de l'Exemple, 69002 Lyon",
+    "representant": {
+      "nom": "Sacha Mercier",
+      "qualite": "gérant"
+    }
+  },
+  "objet": "Le présent contrat a pour objet la **refonte de l'identité visuelle** de l'Atelier Mercier : un nouveau logo, sa charte graphique et leur déclinaison sur les supports imprimés du Client.",
+  "prestations": [
+    { "designation": "Atelier de cadrage, *une demi-journée chez le Client*", "quantite": "1", "prix_unitaire": "900,00 €", "montant": "900,00 €" },
+    { "designation": "Création du logo, trois pistes et **deux allers-retours**", "quantite": "4 jours", "prix_unitaire": "600,00 €", "montant": "2 400,00 €" },
+    { "designation": "Charte graphique de 12 pages", "quantite": "2 jours", "prix_unitaire": "600,00 €", "montant": "1 200,00 €" }
+  ],
+  "prix": {
+    "total_ht": "4 500,00 €",
+    "tva": "900,00 €",
+    "total_ttc": "5 400,00 €"
+  },
+  "paiement": {
+    "acompte": "30 % du total TTC, soit 1 620,00 €",
+    "delai": "30 jours"
+  },
+  "clauses": {
+    "confidentialite": "deux ans",
+    "donnees_personnelles": false
+  },
+  "conditions_particulieres": "- Les fichiers sources (formats vectoriels) sont remis au Client **après paiement du solde**.\n- Le Prestataire peut citer le projet dans ses références, sauf refus écrit du Client."
+}

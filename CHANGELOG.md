@@ -3,6 +3,30 @@
 All notable changes to `paginel-text`. Its version number follows the
 [Paginel Text app](https://github.com/paginel/paginel-text)'s: both are built from the same engine.
 
+## 0.4.2 — 2026-11-30
+
+- **Formats** ([docs/formats.md](docs/formats.md), [examples/07-format-file](examples/07-format-file/)):
+  a Markdown document laid out by a **format file**, `.pformat`, the same formats as the Paginel app:
+  cover and logo, table of contents, numbered headings, numbered captions, cross-references
+  (`[@fig:x]`, `[-@sec:y]`, `[@fig:x page]`), boxes (`> [!note]`), table styles, figure variants,
+  headers and footers with the document's fields, fonts of its own.
+  - `paginel-text convert report.md report.pdf`: the format the front matter names (`style:
+    house.pformat`, relative to the Markdown's folder), or `--style FILE|NAME`. Also a `*.style.json`
+    sheet with its files beside it, and three built-in formats (`rapport`, `livrable`, `note`).
+    A `.docx` written from a format is flattened (numbers, contents, captions as text), and says so.
+  - `paginel-text fill template.md data.json out.pdf`: a Markdown template is laid out by its
+    `style:` too; `--style` gives another (Markdown templates only: exit 2 with a Word template).
+  - `paginel-text style check | schema | specimen | list | pack | unpack`: read a format and say what
+    is wrong, print the JSON Schema of a sheet, show every part of a format, list the built-in ones,
+    pack a sheet and its pictures and fonts into one `.pformat` (always the same bytes for the same
+    files), unpack it into a folder.
+  - What a format could not do is said on standard error (an unknown box, a label that does not
+    exist, a picture missing); the exit code stays 0.
+- **PDF input** (`convert x.pdf x.docx|x.md`): tables drawn with borders in a PDF without tags are
+  read as tables (merged cells, a table continued on the next page joined, its repeated header row
+  removed).
+- Markdown front matter: a comment after a value (`# …`) is removed; `author:` as a YAML list (as Pandoc writes it) is read as `a; b`.
+
 ## 0.3.0 — 2026-11-15
 
 First public release.

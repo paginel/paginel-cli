@@ -1,0 +1,43 @@
+{
+  "contrat": {
+    "numero": "BS-2026-032",
+    "intitule": "Maintenance du site internet",
+    "debut": "1er janvier 2027",
+    "duree": "douze mois",
+    "reconduction": "un an",
+    "lieu": "Paris",
+    "date": "28 novembre 2026",
+    "tribunal": "Bordeaux"
+  },
+  "client": {
+    "raison_sociale": "Cabinet Roussel et associés",
+    "forme": "société d'exercice libéral par actions simplifiée",
+    "capital": "20 000 €",
+    "rcs": "Bordeaux",
+    "siren": "000 000 003",
+    "adresse": "4 cours de l'Exemple, 33000 Bordeaux",
+    "representant": {
+      "nom": "Dominique Roussel",
+      "qualite": "présidente"
+    }
+  },
+  "objet": "Le présent contrat a pour objet la **maintenance du site internet** du Client : mises à jour de sécurité, sauvegardes mensuelles et petites évolutions, dans la limite du forfait ci-dessous.",
+  "prestations": [
+    { "designation": "Forfait de maintenance mensuel", "quantite": "12 mois", "prix_unitaire": "250,00 €", "montant": "3 000,00 €" },
+    { "designation": "Petites évolutions, *à la demande*", "quantite": "3 jours", "prix_unitaire": "600,00 €", "montant": "1 800,00 €" }
+  ],
+  "prix": {
+    "total_ht": "4 800,00 €",
+    "tva": "960,00 €",
+    "total_ttc": "5 760,00 €"
+  },
+  "paiement": {
+    "acompte": false,
+    "delai": "45 jours"
+  },
+  "clauses": {
+    "confidentialite": false,
+    "donnees_personnelles": true
+  },
+  "conditions_particulieres": false
+}

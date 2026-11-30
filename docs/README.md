@@ -18,13 +18,15 @@ Start with the [README](../README.md) (install, quick start), then:
 9. [Command-line reference](cli-reference.md): every command, option, exit code, message, and the
    JSON output.
 10. [Converting](convert.md): `paginel-text convert`, the Markdown front matter, `info` and `save`.
+    [Formats](formats.md): Markdown laid out by a `.pformat` file (cover, contents, numbered headings
+    and captions, cross-references, boxes); making your own with `paginel-text style`.
 11. [Recipes](recipes.md): company template from Markdown, mail merge (loop, xargs, GNU parallel),
     CSV, Python, Node.js, GitHub Actions, Docker, AI agents.
 12. [Limitations](limitations.md), [Troubleshooting](troubleshooting.md) (every message, its cause
     and its fix), [FAQ](faq.md).
 
 Every page has examples you can copy; their results were produced by `paginel-text` itself. The
-[examples](../examples/) folder has five complete ones, with their results.
+[examples](../examples/) folder has seven complete ones, with their results.
 
 This documentation is under the [MIT No Attribution](LICENSE) licence: copy what you need into your
 own documentation.

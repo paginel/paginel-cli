@@ -196,7 +196,7 @@ jobs:
 
       - name: Install paginel-text
         env:
-          VERSION: "0.3.0"
+          VERSION: "0.4.2"
         run: |
           NAME=paginel-text-$VERSION-x86_64-unknown-linux-gnu
           BASE=https://github.com/paginel/paginel-cli/releases/download/v$VERSION
@@ -232,7 +232,7 @@ The licence lets you put the unmodified binary in your images, with its `LICENSE
 
 ```dockerfile
 FROM debian:12-slim
-ARG VERSION=0.3.0
+ARG VERSION=0.4.2
 ARG NAME=paginel-text-${VERSION}-x86_64-unknown-linux-gnu
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
  && cd /tmp \

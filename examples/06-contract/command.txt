@@ -1,0 +1,1 @@
+fill template.docx clients/atelier-mercier.json out/contrat-atelier-mercier.docx

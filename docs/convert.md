@@ -52,6 +52,10 @@ lang: en-GB
 | `background` | a picture behind every page (a path, or a Markdown image); `background-fit: contain` keeps its proportions, otherwise it is stretched to the page |
 | `title`, `author`, `lang` (or `language`) | the document's properties |
 
+`style: house.pformat` lays the document out with a **format** (cover, contents, numbered headings and
+captions, boxes…; `--style` on the command line does the same): see [Formats](formats.md). Its other
+keys (`client:`, `subtitle:`…) are fields the format can show.
+
 One key per line, `key: value`; values may be quoted; a line starting with `#` is ignored. Note the
 units: in the front matter a bare number is in millimetres, in picture titles and tables it is in
 points.

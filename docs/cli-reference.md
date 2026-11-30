@@ -3,7 +3,8 @@
 ```text
 paginel-text fill TEMPLATE [DATA] OUTPUT [options]
 paginel-text fields TEMPLATE [--schema | --example | --json]
-paginel-text convert INPUT OUTPUT [--pdfa[=2a|2b]]
+paginel-text convert INPUT OUTPUT [--pdfa[=2a|2b]] [--style FORMAT]
+paginel-text style check|schema|specimen|list|pack|unpack …
 paginel-text info INPUT
 paginel-text dump INPUT
 paginel-text save ORIGINAL.docx EDITED OUTPUT.docx
@@ -17,7 +18,7 @@ paginel-text help [COMMAND]  |  paginel-text COMMAND --help  |  paginel-text --v
 - Paths may be relative to the current folder. `-` as DATA is standard input.
 - Every command takes `--lang fr|en` ([Messages and language](#messages-and-language)).
 
-Contents: [`fill`](#fill) · [`fields`](#fields) · [`convert`](#convert) · [`info`](#info) ·
+Contents: [`fill`](#fill) · [`fields`](#fields) · [`convert`](#convert) · [`style`](#style) · [`info`](#info) ·
 [`dump`](#dump) · [`save`](#save) · [`help`, `--version`](#help---help---version) ·
 [Exit codes](#exit-codes) · [The report](#the-report) · [JSON output](#json-output) ·
 [Messages and language](#messages-and-language) · [Environment](#environment)
@@ -43,6 +44,7 @@ Fills a template with data and writes the result.
 | `--strict` | a missing value or section key, an unreadable picture, a tag not understood or a tag where the fill does not go (endnote, comment, field code) stops the fill: exit code 3, nothing written. An HTML `<img>` in a value is not a picture to it: it is left out, and `--strict` does not see it ([Pictures](images.md)) |
 | `--json` | print the report as one JSON object on standard output ([JSON output](#json-output)) |
 | `--pdfa`, `--pdfa=2a`, `--pdfa=2b` | for a `.pdf` output: PDF/A. `--pdfa` alone: 2a when the document allows it, otherwise 2b |
+| `--style FORMAT` | a Markdown template only: lay the result out with this format (a `.pformat`, a `.style.json`, or a built-in name), instead of the one its `style:` names ([Formats](formats.md#fill-a-template-with-a-format)). With a Word template: exit code 2 |
 | `--lang fr` / `--lang en` | the language of the messages |
 
 What it does with each kind of template and output:
@@ -53,7 +55,7 @@ What it does with each kind of template and output:
 | `.dotx`, `.dotm`, `.docm` → `.docx` | the same, saved as a document: the content type becomes a document's, macros are **dropped**, and the report warns: `the template is a .dotx: the result is a .docx document (without macros)`. The kind is read from the file's content, not its extension |
 | `.md` → `.docx` | a new Word document from the filled Markdown, with Paginel's default styles and the front matter's page settings |
 | Word → `.pdf` | the filled `.docx`, laid out by Paginel's engine with its built-in fonts and the fonts the `.docx` embeds ([Limitations](limitations.md#pdf-output)) |
-| `.md` → `.pdf` | the filled Markdown laid out directly |
+| `.md` → `.pdf` | the filled Markdown laid out directly; with the format its `style:` (or `--style`) names, if any ([Formats](formats.md)) |
 | any → `.md` | the filled document as Markdown; pictures are embedded as `data:` addresses |
 
 - The output may already exist: it is replaced, and keeps its permissions. A `--strict` failure or
@@ -130,9 +132,26 @@ Converts a document with the same engine as the Paginel app. See [Converting](co
 | `.docx`, `.dotx`, `.docm`, `.dotm`, `.md`, `.markdown`, `.txt`, `.pdf` | `.docx`, `.pdf`, `.md`, `.markdown`, `.txt` |
 
 `--pdfa` as for `fill`. The local pictures of a Markdown input are read relative to its folder.
+`--style FORMAT`: lay a Markdown input out with this format (a `.pformat` or `.style.json` file,
+relative to the current folder, or a built-in name), instead of its `style:` ([Formats](formats.md)); not
+found: exit 1.
 Unknown extensions: `unsupported input format: .zip`, `unsupported output format: .zip`; no
 extension: `x: no extension; the output format comes from the extension (.docx, .pdf, .md, .txt)`
 (exit 2). As for `fill`, the output's folder must exist.
+
+## `style`
+
+Formats ([Formats](formats.md)): a `.pformat` file, or a `.style.json` sheet with its files in its
+folder.
+
+| Command | |
+|---|---|
+| `style check FORMAT` | reads a format and its files; prints `readable sheet “Name”; 1 image(s), 0 font(s), 0 warning(s)`; its warnings on standard error; exit 1 if it does not read |
+| `style schema` | the JSON Schema (draft 2020-12) of a sheet |
+| `style specimen FORMAT\|NAME OUTPUT` | a document that shows each part of the format, as `.pdf`, `.docx` or `.md` |
+| `style list` | the built-in formats: name and description |
+| `style pack SHEET.style.json\|FORMAT.pformat OUTPUT.pformat` | one `.pformat` from a sheet and the files its `assets` name (a file missing is said); an output that is not `.pformat`: exit 2 |
+| `style unpack FORMAT.pformat FOLDER` | the sheet (`NAME.style.json`) and its files into `FOLDER` (made if missing, otherwise it must be empty: exit 1), the paths written on standard output |
 
 ## `info`
 
@@ -176,7 +195,7 @@ See [Converting](convert.md#editing-a-word-file-as-markdown).
 - `paginel-text --help`, `-h` or `help`: the commands (standard output, exit code 0).
 - `paginel-text help fill`, `paginel-text fill --help`: the options of one command.
 - `--lang` works with all of them: `paginel-text --help --lang fr`, `paginel-text help --lang fr fill`.
-- `paginel-text --version`, `-V` or `version`: `paginel-text 0.3.0`.
+- `paginel-text --version`, `-V` or `version`: `paginel-text 0.4.2`.
 - An unknown command prints `unknown command: frobnicate`, then the general help, exit code 2.
 
 ## Exit codes

@@ -127,9 +127,24 @@ https://github.com/user-attachments/assets/16f1cd8c-6cfb-4e8e-92c5-b044be8e43d9
 
 </details>
 
-Two more in [examples/](examples/): [a Markdown report in a company template](examples/04-report/)
-(one `{{body}}`, filled from a file) and [a Markdown template](examples/05-markdown-template/) (in
-French), to Word, PDF or Markdown. Each folder has its template, its data, a README and the result.
+Three more in [examples/](examples/): [a Markdown report in a company template](examples/04-report/)
+(one `{{body}}`, filled from a file), [a Markdown template](examples/05-markdown-template/) (in
+French), to Word, PDF or Markdown, and [a contract for each client](examples/06-contract/) (in French:
+the client's details, a row per service, optional articles numbered by Word). Each folder has its
+template, its data, a README and the result.
+
+### Your Markdown in your own format
+
+No Word template at all: write in Markdown and let a **format file** (`.pformat`) lay it out, with a
+cover and a logo, a table of contents, numbered headings, captions and cross-references, boxes,
+headers and footers. The binary and one `.pformat` are all you carry around:
+
+```sh
+paginel-text convert report.md report.pdf      # report.md's front matter says: style: house.pformat
+```
+
+See [examples/07-format-file](examples/07-format-file/) and [Formats](docs/formats.md): how to use a
+format, the Markdown it reads, how to make your own (`paginel-text style pack`).
 
 ## Highlights
 
@@ -144,6 +159,9 @@ French), to Word, PDF or Markdown. Each folder has its template, its data, a REA
   controls and hyperlinks ([where](docs/where-tags-work.md)).
 - **Word, PDF or Markdown out**: `.docx`, `.pdf` (PDF/A with `--pdfa`) or `.md`, from a `.docx` or a
   `.md` template.
+- **Formats**: a Markdown document or template laid out by a `.pformat` file (cover, contents,
+  numbered headings and captions, cross-references, boxes), the same formats as the Paginel app
+  ([Formats](docs/formats.md)).
 - **Made for programs and AI agents**: `fields --schema` gives the JSON Schema of the data,
   `--strict` fails instead of leaving gaps, `--json` prints a machine-readable report.
 - **Works offline**: no telemetry, no account, no online service ([Privacy](#privacy-works-offline)).
@@ -170,13 +188,13 @@ Read them first if you like: [install.sh](install.sh), [install.ps1](install.ps1
 
 - **Update**: run the same line again.
 - **Pin a version** in scripts and CI, so that a new release never changes your documents by
-  surprise: `curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | PAGINEL_CLI_VERSION=0.3.0 sh`;
-  in PowerShell, `$env:PAGINEL_CLI_VERSION = "0.3.0"` before the line. `PAGINEL_CLI_DEST` installs
+  surprise: `curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | PAGINEL_CLI_VERSION=0.4.2 sh`;
+  in PowerShell, `$env:PAGINEL_CLI_VERSION = "0.4.2"` before the line. `PAGINEL_CLI_DEST` installs
   into another folder.
 - **Uninstall**: delete the file (`rm ~/.local/bin/paginel-text`); on Windows, the folder above and
   its entry in your user `PATH`.
 
-**There is no macOS build in version 0.3.0**: macOS (Apple silicon) comes in a later version. Each
+**There is no macOS build in version 0.4.2**: macOS (Apple silicon) comes in a later version. Each
 archive holds a folder of the same name with `paginel-text` (`paginel-text.exe` on Windows), a short
 `README.md`, the `LICENSE` and `THIRD-PARTY-LICENSES.txt`. There is no build yet for ARM Linux or
 Alpine (musl).
@@ -184,15 +202,15 @@ Alpine (musl).
 <details>
 <summary><b>Install by hand</b>: download, check and copy, without the script</summary>
 
-| System | Archive (version 0.3.0) |
+| System | Archive (version 0.4.2) |
 |---|---|
-| Linux x86_64, glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 and later) | `paginel-text-0.3.0-x86_64-unknown-linux-gnu.tar.gz` |
-| Windows 10 and 11, x64 | `paginel-text-0.3.0-x86_64-pc-windows-msvc.zip` |
+| Linux x86_64, glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 and later) | `paginel-text-0.4.2-x86_64-unknown-linux-gnu.tar.gz` |
+| Windows 10 and 11, x64 | `paginel-text-0.4.2-x86_64-pc-windows-msvc.zip` |
 
 **Linux**, in a terminal:
 
 ```sh
-VERSION=0.3.0
+VERSION=0.4.2
 NAME=paginel-text-$VERSION-x86_64-unknown-linux-gnu
 curl -fsSLO https://github.com/paginel/paginel-cli/releases/download/v$VERSION/$NAME.tar.gz
 curl -fsSLO https://github.com/paginel/paginel-cli/releases/download/v$VERSION/SHA256SUMS.txt
@@ -211,7 +229,7 @@ mkdir -p ~/.local/bin && mv $NAME/paginel-text ~/.local/bin/
 **Windows**, in PowerShell:
 
 ```powershell
-$Version = "0.3.0"
+$Version = "0.4.2"
 $Name = "paginel-text-$Version-x86_64-pc-windows-msvc"
 $Base = "https://github.com/paginel/paginel-cli/releases/download/v$Version"
 Invoke-WebRequest "$Base/$Name.zip" -OutFile "$Name.zip"
@@ -324,7 +342,8 @@ notes  Markdown, block (paragraphs, lists, tables, images) [body]
 |---|---|
 | `paginel-text fill TEMPLATE [DATA] OUTPUT` | fills a `.docx`, `.dotx`, `.docm`, `.dotm` or `.md` template; writes `.docx`, `.pdf` or `.md` |
 | `paginel-text fields TEMPLATE` | lists the placeholders a template expects; `--schema` gives a JSON Schema of the data, `--example` a data skeleton |
-| `paginel-text convert IN OUT` | converts between Word, Markdown, text and PDF (`.docx` `.md` `.txt` `.pdf` → `.docx` `.md` `.txt` `.pdf`) |
+| `paginel-text convert IN OUT` | converts between Word, Markdown, text and PDF (`.docx` `.md` `.txt` `.pdf` → `.docx` `.md` `.txt` `.pdf`); `--style house.pformat` lays a Markdown file out with a format |
+| `paginel-text style …` | formats: `check`, `pack` a sheet and its pictures into one `.pformat`, `unpack`, `specimen`, `schema`, `list` |
 | `paginel-text info FILE`, `save ORIGINAL EDITED OUT` | what was understood of a document; write edits made in Markdown back into the original `.docx` |
 
 **Placeholders** (a Mustache-compatible subset):
@@ -395,11 +414,13 @@ leaves `net.log` empty.
 | [Fields](docs/fields.md) | what a template expects: tree, JSON Schema, data skeleton |
 | [Command-line reference](docs/cli-reference.md) | every command, option, exit code, message, and the JSON output |
 | [Converting](docs/convert.md) | `paginel-text convert`, the Markdown front matter, `save` |
+| [Formats](docs/formats.md) | Markdown laid out by a `.pformat`: using a format, the notations it reads, making your own |
 | [Recipes](docs/recipes.md) | company template from Markdown, mail merge, Python, Node, GitHub Actions, Docker, AI agents |
 | [Limitations](docs/limitations.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) | |
 
-Five worked [examples](examples/), each with its template, data and result: a letter, pictures,
-tables (an invoice), a report from Markdown, a Markdown template.
+Seven worked [examples](examples/), each with its files and result: a letter, pictures, tables (an
+invoice), a report from Markdown, a Markdown template, a contract per client, and a report in a
+format file.
 
 ## Licence
 
@@ -445,7 +466,7 @@ paginel-text fill modele.docx donnees.json resultat.docx
   `curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | sh` ;
   sous Windows 64 bits, dans PowerShell,
   `irm https://raw.githubusercontent.com/paginel/paginel-cli/main/install.ps1 | iex`. Pas de
-  version macOS en 0.3.0 : elle viendra ensuite.
+  version macOS en 0.4.2 : elle viendra ensuite.
 - **Balises** : `{{nom}}` (Markdown), `{{&nom}}` (texte brut), `{{#liste}}…{{/liste}}` (répéter un
   morceau de ligne, des paragraphes, des éléments de liste ou des lignes de tableau ; afficher si
   vrai), `{{^liste}}…{{/liste}}` (afficher si absent ou vide), `{{! commentaire }}`. Les noms peuvent
@@ -459,9 +480,14 @@ paginel-text fill modele.docx donnees.json resultat.docx
 - **Hors ligne**, sans compte (ci-dessous) ; messages en français quand votre système est en
   français (la langue de l'affichage sous Windows ; `--lang fr` ou `PAGINEL_LANG=fr` pour forcer).
 - **Exemples** ([examples/](examples/)) : une lettre, une lettre d'information avec images, une
-  facture, un rapport Markdown dans un modèle d'entreprise, et un modèle Markdown de compte rendu de
-  réunion, en français ([05-markdown-template](examples/05-markdown-template/)). **Documentation**
+  facture, un rapport Markdown dans un modèle d'entreprise, un modèle Markdown de compte rendu de
+  réunion, en français ([05-markdown-template](examples/05-markdown-template/)), et un contrat
+  pré-rempli pour chaque client, en français ([06-contract](examples/06-contract/)). **Documentation**
   (en anglais) : [docs/](docs/).
+- **Formats** : sans modèle Word, un Markdown mis en page par un fichier de format `.pformat`
+  (couverture et logo, sommaire, titres et légendes numérotés, renvois, encadrés, en-têtes et pieds) :
+  `paginel-text convert rapport.md rapport.pdf`, le `.md` disant `style: maison.pformat`. Le binaire et
+  un `.pformat` suffisent ([07-format-file](examples/07-format-file/), [Formats](docs/formats.md)).
 
 **Confidentialité : tout hors ligne.** `paginel-text` fonctionne entièrement hors ligne. Il ne
 contient aucun code réseau et n'ouvre lui-même aucune connexion réseau : ni télémétrie, ni
