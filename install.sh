@@ -8,9 +8,9 @@
 # quarantine attribute, runs `paginel-text --version`. Nothing else is written; no root rights are needed.
 # Run it again to update. Uninstall: delete the file it installed (rm ~/.local/bin/paginel-text).
 #
-# Environment (put it before `sh`: ... | PAGINEL_CLI_VERSION=0.4.2 sh):
+# Environment (put it before `sh`: ... | PAGINEL_CLI_VERSION=0.4.3 sh):
 #   PAGINEL_CLI_DEST      the folder to install into (default: ~/.local/bin)
-#   PAGINEL_CLI_VERSION   a version such as 0.4.2 (default: the latest release); pin it in scripts and CI
+#   PAGINEL_CLI_VERSION   a version such as 0.4.3 (default: the latest release); pin it in scripts and CI
 #   PAGINEL_CLI_REPO      the GitHub repository (default: paginel/paginel-cli)
 #
 # Windows: install.ps1, in PowerShell:

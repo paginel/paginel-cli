@@ -54,7 +54,7 @@ For safety, because data is often written by programs or AI agents:
   Windows, `\\server\share\logo.png` or `//server/share/logo.png`) is then opened like any file, so
   your operating system fetches it from that share;
 - **web addresses** (`https://…`) are **never** downloaded, even with `--allow-any-path`:
-  `paginel-text` has no networking code and never opens a network connection itself
+  `paginel-text` never opens a network connection itself
   ([Privacy](../README.md#privacy-works-offline));
 - an HTML `<img src="…">` is not read at all, local or web: it is left out, with no frame and no
   warning. Write `![alt](path)`;

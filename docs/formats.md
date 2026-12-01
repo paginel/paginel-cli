@@ -235,6 +235,36 @@ Roman, Courier New). To use another font, put its files in `assets` and name its
 The font is embedded in the PDF. A font file that no style uses is said (`… is named by no style`).
 Check that the font's licence allows embedding.
 
+## Edit a format live
+
+`serve` shows the PDF on a web page of your computer and makes it again each time a file changes
+([reference](cli-reference.md#serve)). With `--edit-format`, the format itself is opened for editing:
+
+```sh
+cd examples/07-format-file
+paginel-text serve report.md --watch --edit-format
+```
+
+```text
+http://127.0.0.1:8765/
+report.md: PDF served at http://127.0.0.1:8765/; the current folder and its subfolders are watched (Ctrl+C to stop)
+format opened in .larchwood.pformat.d/: change .larchwood.pformat.d/larchwood.style.json and its files, the PDF follows; the .pformat does not change until you make it again:
+  paginel-text style pack .larchwood.pformat.d/larchwood.style.json larchwood.pformat
+```
+
+Open the address beside your editor, change a colour or a font size in
+`.larchwood.pformat.d/larchwood.style.json`, save: the PDF follows, at the page you were reading. It is
+also a good loop for an AI agent: it edits the JSON while you watch the result (`paginel-text style
+check` says what is wrong with a sheet; `paginel-text style schema` gives it the rules). When the look is
+right, pack the folder into the `.pformat` with the command printed above.
+
+Pictures and fonts are files of that folder: replace one under the same name, or add one and name it in
+the sheet's `assets`, and the PDF follows too. After each save, an agent reads
+`http://127.0.0.1:8765/status`: once `version` has moved, `error` says why there is no new PDF (a JSON
+cut in the middle: the last PDF stays), and `warnings` what the PDF could not do (a picture named and
+missing, an unknown key). The page shows them too. The folder stays, so you can
+stop and start again; delete it once the `.pformat` is made.
+
 ## Limits
 
 - The header and footer zones hold text and fields, not pictures: put a logo on the cover, or in a page

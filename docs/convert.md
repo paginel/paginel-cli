@@ -10,6 +10,7 @@ paginel-text convert notes.md notes.docx           # Markdown → Word
 paginel-text convert notes.md notes.pdf            # Markdown → PDF
 paginel-text convert export.pdf export.md          # PDF → Markdown (PDFs with real text)
 paginel-text convert report.docx report.pdf --pdfa # PDF/A (archiving)
+paginel-text convert report.docx report.pdf --images ebook   # a lighter PDF, to read on a screen
 ```
 
 | From ↓ to → | `.pdf` | `.md` | `.docx` | `.txt` |
@@ -88,6 +89,35 @@ while changing its text, use `save` below, or `fill`.
 - `--pdfa` makes a PDF/A: 2a when the document allows it (tagged, every picture with an alternative
   text), otherwise 2b; the level reached is printed (`report.pdf: PDF/A-2b`). `--pdfa=2a` or
   `--pdfa=2b` asks for one level; `--pdfa=2a` fails when it cannot be met.
+
+### Smaller PDFs: the pictures
+
+A photo of 4 000 pixels shown 6 cm wide needs about 700 pixels to print well. By default, the PDF
+keeps what each picture needs at the largest size it is shown at, at 300 pixels per inch: a PNG or a
+JPEG of 256 KB or more with at least 1.5 times the pixels it needs is resampled. A JPEG stays a JPEG,
+a PNG stays a PNG (lossless, its transparency kept); a picture that would not get smaller is kept as
+it is, and so are GIF, WebP and SVG pictures. Nothing changes on the page: only the bytes. `--images`
+chooses, a little like Ghostscript's `-dPDFSETTINGS`:
+
+| `--images` | Pictures | JPEG quality | Reduced from |
+|---|---|---|---|
+| `print` (default) | 300 ppi | 85 | 256 KB |
+| `ebook` | 150 ppi | 75 | 32 KB |
+| `screen` | 72 ppi | 60 | 32 KB |
+| a number, `--images 200` | that many ppi (36 to 1200) | 85 | 32 KB (256 KB from 300 ppi) |
+| `original` | as they are, never changed | | |
+
+`--jpeg-quality N` (1 to 100) sets the quality of the JPEGs made again. A wrong value is a usage error
+(exit code 2). The same options work with `fill` and `serve`.
+
+```sh
+paginel-text convert report.md report.pdf                    # print: 300 ppi
+paginel-text convert report.md report-screen.pdf --images ebook
+paginel-text convert report.md report-full.pdf --images original
+```
+
+On a report with three photos of 4 000 pixels and three illustrations (12.5 MB of pictures), shown
+6 cm wide: 12.5 MB with `original`, 1.5 MB by default.
 
 ## PDF input
 

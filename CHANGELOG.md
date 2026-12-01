@@ -3,6 +3,19 @@
 All notable changes to `paginel-text`. Its version number follows the
 [Paginel Text app](https://github.com/paginel/paginel-text)'s: both are built from the same engine.
 
+## 0.4.3 — 2026-12-01
+
+- **`paginel-text serve`** ([reference](docs/cli-reference.md#serve)): the PDF of a document on a web
+  page of your computer (`http://127.0.0.1:8765/`), made in memory, nothing written to the disk.
+  `--watch`: each save of the Markdown, a picture, the format or the bibliography makes the PDF again;
+  the page keeps the page you were reading, or goes to the page that changed (`page 4 changed`).
+  `--edit-format`: the document's `.pformat` opened in a folder beside it, so its sheet can be edited
+  live ([Edit a format live](docs/formats.md#edit-a-format-live)). Local only by default (`127.0.0.1`).
+- **Smaller PDFs** ([docs/convert.md](docs/convert.md#smaller-pdfs-the-pictures)): a picture with far more
+  pixels than its size on the page needs is reduced to 300 ppi by default (a JPEG stays a JPEG, a PNG a
+  PNG). `--images print|ebook|screen|original|<ppi>` and `--jpeg-quality N` choose, for `convert`, `fill`
+  and `serve`; `--images original` keeps the pictures as they are, as before.
+
 ## 0.4.2 — 2026-11-30
 
 - **macOS** (Apple silicon): an archive for macOS, added to this release on 2026-11-30; the install

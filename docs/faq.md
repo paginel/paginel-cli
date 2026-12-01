@@ -24,8 +24,9 @@ them freely.
 No. `paginel-text` is built from the engine of the Paginel app, which is not open source.
 
 **Does it send my documents anywhere?**
-No. `paginel-text` works entirely offline: it contains no networking code and never opens a network
-connection itself. No telemetry, no metrics, no update check, no account, no online service. It
+No. `paginel-text` works entirely offline and never opens a network connection itself; its only
+networking code is the local web page of [`serve`](cli-reference.md#serve), on `127.0.0.1`, while you
+run that command. No telemetry, no metrics, no update check, no account, no online service. It
 reads only the files you give it and the pictures they name, and writes only the output file you ask
 for (no cache, no configuration, no log). Pictures given as web addresses are never downloaded:
 `![…](https://…)` becomes a grey “image to provide” frame, with a warning, and an HTML `<img>` is

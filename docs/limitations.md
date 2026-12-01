@@ -188,5 +188,6 @@ In headers and footers:
 
 - One output per run: to make many, loop in your shell or your program ([recipes](recipes.md)).
 - The template is read from a file, not from standard input.
-- No configuration file; no networking code: web pictures are never downloaded. A path to a network
+- No configuration file; no network connection (the only networking code is `serve`'s local page,
+  on `127.0.0.1`): web pictures are never downloaded. A path to a network
   share is opened like any file ([Privacy](../README.md#privacy-works-offline)).

@@ -2,8 +2,9 @@
 
 `paginel-text` is built to run on data that comes from other programs, other people or AI agents:
 
-- it works entirely offline: it contains no networking code and never opens a network connection
-  itself (no telemetry, no metrics, no update check, no account, no online service), and a picture
+- it works entirely offline: it never opens a network connection itself (no telemetry, no metrics, no update check, no account, no online service; its only networking code is the local web page of `serve`, which listens on
+  `127.0.0.1` while you run that command, refuses requests whose `Host` is not local, and connects to
+  nothing), and a picture
   given as a web address is never downloaded: `![…](https://…)` becomes a grey “image to provide”
   frame, with a warning ([Privacy](README.md#privacy-works-offline)); an HTML `<img src="…">`, local
   or web, is not read at all: it is left out silently, with no frame, and `--strict` does not catch

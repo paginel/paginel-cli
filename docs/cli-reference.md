@@ -3,8 +3,9 @@
 ```text
 paginel-text fill TEMPLATE [DATA] OUTPUT [options]
 paginel-text fields TEMPLATE [--schema | --example | --json]
-paginel-text convert INPUT OUTPUT [--pdfa[=2a|2b]] [--style FORMAT]
+paginel-text convert INPUT OUTPUT [--pdfa[=2a|2b]] [--images WHAT] [--jpeg-quality N] [--style FORMAT]
 paginel-text style check|schema|specimen|list|pack|unpack …
+paginel-text serve INPUT [OUTPUT.pdf] [--watch] [--edit-format] [--port N] [--host ADDR] [--open] [--style FORMAT] [--pdfa[=2a|2b]] [--images WHAT]
 paginel-text info INPUT
 paginel-text dump INPUT
 paginel-text save ORIGINAL.docx EDITED OUTPUT.docx
@@ -18,7 +19,7 @@ paginel-text help [COMMAND]  |  paginel-text COMMAND --help  |  paginel-text --v
 - Paths may be relative to the current folder. `-` as DATA is standard input.
 - Every command takes `--lang fr|en` ([Messages and language](#messages-and-language)).
 
-Contents: [`fill`](#fill) · [`fields`](#fields) · [`convert`](#convert) · [`style`](#style) · [`info`](#info) ·
+Contents: [`fill`](#fill) · [`fields`](#fields) · [`convert`](#convert) · [`style`](#style) · [`serve`](#serve) · [`info`](#info) ·
 [`dump`](#dump) · [`save`](#save) · [`help`, `--version`](#help---help---version) ·
 [Exit codes](#exit-codes) · [The report](#the-report) · [JSON output](#json-output) ·
 [Messages and language](#messages-and-language) · [Environment](#environment)
@@ -44,6 +45,7 @@ Fills a template with data and writes the result.
 | `--strict` | a missing value or section key, an unreadable picture, a tag not understood or a tag where the fill does not go (endnote, comment, field code) stops the fill: exit code 3, nothing written. An HTML `<img>` in a value is not a picture to it: it is left out, and `--strict` does not see it ([Pictures](images.md)) |
 | `--json` | print the report as one JSON object on standard output ([JSON output](#json-output)) |
 | `--pdfa`, `--pdfa=2a`, `--pdfa=2b` | for a `.pdf` output: PDF/A. `--pdfa` alone: 2a when the document allows it, otherwise 2b |
+| `--images WHAT`, `--jpeg-quality N` | for a `.pdf` output: what becomes of the pictures ([Smaller PDFs](convert.md#smaller-pdfs-the-pictures)) |
 | `--style FORMAT` | a Markdown template only: lay the result out with this format (a `.pformat`, a `.style.json`, or a built-in name), instead of the one its `style:` names ([Formats](formats.md#fill-a-template-with-a-format)). With a Word template: exit code 2 |
 | `--lang fr` / `--lang en` | the language of the messages |
 
@@ -131,7 +133,7 @@ Converts a document with the same engine as the Paginel app. See [Converting](co
 |---|---|
 | `.docx`, `.dotx`, `.docm`, `.dotm`, `.md`, `.markdown`, `.txt`, `.pdf` | `.docx`, `.pdf`, `.md`, `.markdown`, `.txt` |
 
-`--pdfa` as for `fill`. The local pictures of a Markdown input are read relative to its folder.
+`--pdfa`, `--images` and `--jpeg-quality` as for `fill` ([Smaller PDFs](convert.md#smaller-pdfs-the-pictures)). The local pictures of a Markdown input are read relative to its folder.
 `--style FORMAT`: lay a Markdown input out with this format (a `.pformat` or `.style.json` file,
 relative to the current folder, or a built-in name), instead of its `style:` ([Formats](formats.md)); not
 found: exit 1.
@@ -152,6 +154,58 @@ folder.
 | `style list` | the built-in formats: name and description |
 | `style pack SHEET.style.json\|FORMAT.pformat OUTPUT.pformat` | one `.pformat` from a sheet and the files its `assets` name (a file missing is said); an output that is not `.pformat`: exit 2 |
 | `style unpack FORMAT.pformat FOLDER` | the sheet (`NAME.style.json`) and its files into `FOLDER` (made if missing, otherwise it must be empty: exit 1), the paths written on standard output |
+
+## `serve`
+
+Shows the PDF of a document on a web page of your computer, while you write it. The PDF is the one
+`paginel-text convert INPUT x.pdf` would make (same inputs, `--style`, `--pdfa`, `--images` and `--jpeg-quality` as for `convert`), made
+in memory: **nothing is written to the disk**, unless you name a PDF after the input. Ctrl+C stops it.
+
+```sh
+paginel-text serve report.md --watch
+paginel-text serve report.md report.pdf --watch     # each PDF made is also written to report.pdf
+```
+
+- **`OUTPUT.pdf`** (optional): each PDF made is also written there, whole (written beside it, then
+  renamed: a viewer or a script never reads half a file). A PDF that cannot be made leaves the last one
+  in the file. Writing it is not a change, even in the folder watched. A file that cannot be written (a
+  program keeps it open, a full disk) is a warning on the page; the page still shows the PDF. Not a
+  `.pdf`, or the input itself: exit 2; a folder that does not exist: exit 1.
+
+- **The address** is the first line on standard output: `http://127.0.0.1:8765/`, or the next free port
+  up to 8784 (`--port N` for another; `--port 0`: any free one; a port already taken: `port 9123
+  unavailable: …`, exit 1). `--open` opens it in your browser.
+- **This computer only**: it listens on `127.0.0.1`, and a request whose `Host` is not local is refused
+  (403). `--host 0.0.0.0` makes it reachable from your local network, at
+  `http://<this computer's address>:PORT/` (it says so on standard error); there is no password, so
+  only on a network you trust.
+- **`--watch`**: the current folder and its subfolders (and the input's folder, if it is elsewhere) are
+  watched; each change to a file a document can depend on (the document, its pictures, the format, a
+  sheet, a bibliography, a font) makes the PDF again, and the page shows it by itself. Hidden folders and
+  `target`, `node_modules`, `dist`, `build` are not watched. Without `--watch`, reloading the page makes
+  the PDF again.
+- **The page** keeps the page you were reading and your zoom when the PDF is made again. When the change
+  is on a page you are not looking at, it goes to the first page that changed, outlines it for a moment
+  and says `page 4 changed` in its bar. The bar also has the page number, the zoom (− / + / fit to width;
+  ⌘+ ⌘− ⌘0), **Open ↗** to open the PDF in a tab of the browser, **PDF ↓** to download it, and the time
+  it took. Your browser's search (⌘F, Ctrl+F) finds words in the pages, and you can select and copy text. A PDF that cannot be made keeps the last
+  one on the page, with the error above it. What the last PDF could not do (a picture the format names and
+  does not have, an unknown key of a sheet) is under a **N warning(s)** link of the bar, as on standard error.
+- **For scripts and AI agents**: `GET /status` gives `{"version": 7, "error": null, "warnings": […], "ms": 93,
+  "at": …, "ready": true}`; `version` grows at each new try, `error` says why there is no new PDF, `warnings`
+  what the last one could not do. `GET /document.pdf` is the last PDF.
+- Its own standard output and error, sent to a file of the folder watched (`2> serve.txt`), are not
+  changes.
+- **`--edit-format`**: opens the document's `.pformat` (`--style`, or its `style:`) in a hidden folder
+  beside it, `.house.pformat.d/`: change its sheet and files there, by hand or with an AI agent, and the
+  PDF follows. The `.pformat` does not change until you pack it again, with the command `serve` prints
+  on standard error (`paginel-text style pack .house.pformat.d/house.style.json house.pformat`). The
+  folder is kept: started again, `serve` takes up its changes. A built-in format, or a document without
+  a format: exit 2. See [Edit a format live](formats.md#edit-a-format-live).
+- The page draws the PDF with [pdf.js](https://mozilla.github.io/pdf.js/), inside the binary: nothing
+  is loaded from the internet. Links in the pages are not clickable.
+- Exit codes: it runs until Ctrl+C; a usage error is 2 (an unknown option, `--port abc`, an input of
+  another kind, `unsupported input format: .zip`), an input not found or a port taken 1.
 
 ## `info`
 
@@ -411,6 +465,6 @@ valeurs manquantes (4) : b.c, c, d, e
 | `LC_ALL`, `LC_MESSAGES`, `LANG` | used for the language when `PAGINEL_LANG` is not set; without any of them, the Windows display language on Windows, English elsewhere |
 
 `paginel-text` reads no proxy variable and no configuration file, writes nothing but the output you
-name (no cache, no log), and has no networking code: it never opens a network connection itself, and
-web pictures are never downloaded. A path that points to a network share is opened like any file, so
+name (no cache, no log), and never opens a network connection itself (its only networking code is
+[`serve`](#serve)'s local page, on `127.0.0.1`), and web pictures are never downloaded. A path that points to a network share is opened like any file, so
 your operating system fetches it from that share ([Privacy](../README.md#privacy-works-offline)).

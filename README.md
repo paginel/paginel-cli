@@ -197,6 +197,28 @@ the format did, then the same Markdown in a second format (1080p, no sound;
 
 https://github.com/user-attachments/assets/716d338a-45ea-4973-b809-dbdaccb591fb
 
+### See the PDF while you write: `serve --watch`
+
+<p align="center">
+  <a href="https://github.com/paginel/paginel-cli/raw/main/media/paginel-serve.mp4"><img src="media/paginel-serve.gif" width="960" alt="paginel-text serve report.md --watch in a terminal; report.md is edited in the left pane and the PDF on the right follows each save: the title on the cover, a fourth step added on page 4 (the page view goes there and says “page 4 changed”), then style: harbour.pformat, and the whole document takes the other format"></a>
+</p>
+
+```sh
+paginel-text serve report.md --watch
+```
+
+`serve` shows the PDF of a document on a web page of your computer, `http://127.0.0.1:8765/`
+(the address is the first line it prints). With `--watch`, every time you save the Markdown, a
+picture, the format or the bibliography, the PDF is made again and the page shows it, at the page
+you were reading; a change on another page takes you there and says which page changed. Nothing is
+written to the disk, and the page is not reachable from other computers. Ctrl+C stops it.
+
+Write in any editor, or let an AI agent write, and keep the page open beside it.
+`--edit-format` opens the document's `.pformat` in a folder beside it, so its sheet can be edited the
+same way ([Edit a format live](docs/formats.md#edit-a-format-live)).
+The film above is a real recording, 33 seconds
+([download the MP4](https://github.com/paginel/paginel-cli/raw/main/media/paginel-serve.mp4), 2.2 MB).
+
 ## Examples
 
 <table>
@@ -240,6 +262,9 @@ folder has its files, a README and the result.
 - **Markdown + a format → PDF.** One `.pformat` file gives any Markdown a cover and a logo, contents,
   numbered headings and captions, cross-references, boxes, headers and footers; the same formats as
   the Paginel app ([Formats](docs/formats.md)).
+- **A live PDF while you write.** `serve --watch` shows the PDF on a local page and makes it again at
+  each save, at the page you were reading; `--edit-format` does the same for the format's sheet
+  ([serve](docs/cli-reference.md#serve)).
 - **Your template stays yours.** Everything the fill does not touch is copied byte for byte: styles,
   theme, numbering, headers and footers, section and page settings, fields, comments, bookmarks.
 - **Values are Markdown.** In a sentence, a value takes the placeholder's own font; alone in its
@@ -278,8 +303,8 @@ Read them first if you like: [install.sh](install.sh), [install.ps1](install.ps1
 
 - **Update**: run the same line again.
 - **Pin a version** in scripts and CI, so that a new release never changes your documents by
-  surprise: `curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | PAGINEL_CLI_VERSION=0.4.2 sh`;
-  in PowerShell, `$env:PAGINEL_CLI_VERSION = "0.4.2"` before the line. `PAGINEL_CLI_DEST` installs
+  surprise: `curl -fsSL https://raw.githubusercontent.com/paginel/paginel-cli/main/install.sh | PAGINEL_CLI_VERSION=0.4.3 sh`;
+  in PowerShell, `$env:PAGINEL_CLI_VERSION = "0.4.3"` before the line. `PAGINEL_CLI_DEST` installs
   into another folder.
 - **Uninstall**: delete the file (`rm ~/.local/bin/paginel-text`); on Windows, the folder above and
   its entry in your user `PATH`.
@@ -295,16 +320,16 @@ Alpine (musl).
 <details>
 <summary><b>Install by hand</b>: download, check and copy, without the script</summary>
 
-| System | Archive (version 0.4.2) |
+| System | Archive (version 0.4.3) |
 |---|---|
-| Linux x86_64, glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 and later) | `paginel-text-0.4.2-x86_64-unknown-linux-gnu.tar.gz` |
-| Windows 10 and 11, x64 | `paginel-text-0.4.2-x86_64-pc-windows-msvc.zip` |
-| macOS, Apple silicon | `paginel-text-0.4.2-aarch64-apple-darwin.tar.gz` (on macOS, `shasum -a 256 -c` instead of `sha256sum -c`; then `xattr -d com.apple.quarantine paginel-text`) |
+| Linux x86_64, glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 and later) | `paginel-text-0.4.3-x86_64-unknown-linux-gnu.tar.gz` |
+| Windows 10 and 11, x64 | `paginel-text-0.4.3-x86_64-pc-windows-msvc.zip` |
+| macOS, Apple silicon | `paginel-text-0.4.3-aarch64-apple-darwin.tar.gz` (on macOS, `shasum -a 256 -c` instead of `sha256sum -c`; then `xattr -d com.apple.quarantine paginel-text`) |
 
 **Linux**, in a terminal:
 
 ```sh
-VERSION=0.4.2
+VERSION=0.4.3
 NAME=paginel-text-$VERSION-x86_64-unknown-linux-gnu
 curl -fsSLO https://github.com/paginel/paginel-cli/releases/download/v$VERSION/$NAME.tar.gz
 curl -fsSLO https://github.com/paginel/paginel-cli/releases/download/v$VERSION/SHA256SUMS.txt
@@ -323,7 +348,7 @@ mkdir -p ~/.local/bin && mv $NAME/paginel-text ~/.local/bin/
 **Windows**, in PowerShell:
 
 ```powershell
-$Version = "0.4.2"
+$Version = "0.4.3"
 $Name = "paginel-text-$Version-x86_64-pc-windows-msvc"
 $Base = "https://github.com/paginel/paginel-cli/releases/download/v$Version"
 Invoke-WebRequest "$Base/$Name.zip" -OutFile "$Name.zip"
@@ -470,8 +495,10 @@ options and messages: [docs/cli-reference.md](docs/cli-reference.md).
 
 ## Privacy: works offline
 
-`paginel-text` works entirely offline. It contains no networking code and never opens a network
-connection itself: no telemetry, no metrics, no update check, no account, no online service.
+`paginel-text` works entirely offline. It never opens a network connection itself: no telemetry,
+no metrics, no update check, no account, no online service. Its only networking code is the local web
+page of [`serve`](docs/cli-reference.md#serve), which listens on `127.0.0.1` (this computer) only while
+you run that command, and connects to nothing.
 
 - **Only your files.** It reads only the files you give it and the pictures they name, and it writes
   only the output file you ask for: no cache, no configuration, no log.
@@ -493,6 +520,10 @@ connection itself: no telemetry, no metrics, no update check, no account, no onl
 
 Check it yourself on Linux: `strace -f -qq -e trace=network -o net.log paginel-text fill template.docx data.json out.docx`
 leaves `net.log` empty.
+
+- **`serve` writes nothing either**: its PDF is made in memory, and its page loads nothing from the
+  internet (the PDF viewer is inside the binary). It refuses requests that do not come by a local
+  address; `--host 0.0.0.0` opens it to your local network, without a password.
 
 ## Documentation
 
@@ -586,9 +617,16 @@ paginel-text fill modele.docx donnees.json resultat.docx
   un `.pformat` suffisent ; un format se fait d'une feuille JSON et de ses images
   (`paginel-text style pack`). Exemple : le même rapport dans deux formats
   ([07-format-file](examples/07-format-file/)) ; [Formats](docs/formats.md), en anglais.
+- **Le PDF en direct** : `paginel-text serve rapport.md --watch` montre le PDF sur une page web de
+  votre ordinateur (`http://127.0.0.1:8765/`) ; à chaque enregistrement du Markdown, d'une image ou du
+  format, le PDF est refait et la page le montre, à la page lue ; une modification ailleurs y mène.
+  Rien n'est écrit sur le disque, sauf si vous nommez un PDF après le document
+  (`serve rapport.md rapport.pdf --watch`). `--edit-format` ouvre le `.pformat` du document pour le modifier de
+  la même façon ([film](media/paginel-serve.mp4)).
 
-**Confidentialité : tout hors ligne.** `paginel-text` fonctionne entièrement hors ligne. Il ne
-contient aucun code réseau et n'ouvre lui-même aucune connexion réseau : ni télémétrie, ni
+**Confidentialité : tout hors ligne.** `paginel-text` fonctionne entièrement hors ligne. Il n'ouvre
+lui-même aucune connexion réseau (son seul code réseau est la page locale de `serve`, sur `127.0.0.1`,
+pendant que cette commande tourne) : ni télémétrie, ni
 métriques, ni recherche de mise à jour, ni compte, ni service en ligne. Une image `![…](https://…)`
 donnée par une adresse web n'est jamais téléchargée : elle devient un cadre gris « image à fournir »,
 avec un avertissement (`--strict` en fait une erreur). Il ne lit que les fichiers que vous lui donnez
