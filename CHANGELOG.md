@@ -6,7 +6,8 @@ All notable changes to `paginel-text`. Its version number follows the
 ## 0.4.3 — 2026-12-01
 
 - **`paginel-text serve`** ([reference](docs/cli-reference.md#serve)): the PDF of a document on a web
-  page of your computer (`http://127.0.0.1:8765/`), made in memory, nothing written to the disk.
+  page of your computer (`http://127.0.0.1:8765/`), made in memory; `serve report.md report.pdf` also
+  writes each PDF made to `report.pdf`.
   `--watch`: each save of the Markdown, a picture, the format or the bibliography makes the PDF again;
   the page keeps the page you were reading, or goes to the page that changed (`page 4 changed`).
   `--edit-format`: the document's `.pformat` opened in a folder beside it, so its sheet can be edited

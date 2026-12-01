@@ -211,13 +211,16 @@ paginel-text serve report.md --watch
 (the address is the first line it prints). With `--watch`, every time you save the Markdown, a
 picture, the format or the bibliography, the PDF is made again and the page shows it, at the page
 you were reading; a change on another page takes you there and says which page changed. Nothing is
-written to the disk, and the page is not reachable from other computers. Ctrl+C stops it.
+written to the disk unless you name a PDF after the document (`serve report.md report.pdf --watch`),
+and the page is not reachable from other computers. Ctrl+C stops it.
 
 Write in any editor, or let an AI agent write, and keep the page open beside it.
 `--edit-format` opens the document's `.pformat` in a folder beside it, so its sheet can be edited the
 same way ([Edit a format live](docs/formats.md#edit-a-format-live)).
 The film above is a real recording, 33 seconds
 ([download the MP4](https://github.com/paginel/paginel-cli/raw/main/media/paginel-serve.mp4), 2.2 MB).
+
+https://github.com/user-attachments/assets/d668c06f-5e0b-4e31-9c3e-91c3b3f1f576
 
 ## Examples
 
@@ -521,7 +524,7 @@ you run that command, and connects to nothing.
 Check it yourself on Linux: `strace -f -qq -e trace=network -o net.log paginel-text fill template.docx data.json out.docx`
 leaves `net.log` empty.
 
-- **`serve` writes nothing either**: its PDF is made in memory, and its page loads nothing from the
+- **`serve` writes nothing either** (unless you name a PDF to write): its PDF is made in memory, and its page loads nothing from the
   internet (the PDF viewer is inside the binary). It refuses requests that do not come by a local
   address; `--host 0.0.0.0` opens it to your local network, without a password.
 
